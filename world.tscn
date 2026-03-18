@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bf32jcauj8eyw"]
+
+[ext_resource type="PackedScene" uid="uid://708xaeoinydn" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://ds4ubqlrpuwws" path="res://icon.svg" id="1_fj7yv"]
+
+[node name="world" type="Node2D" unique_id=882492651]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1837587331]
+position = Vector2(115, 90)
+scale = Vector2(4.28125, 3.390625)
+texture = ExtResource("1_fj7yv")
+
+[node name="player" parent="." unique_id=2032357916 instance=ExtResource("1_f3sb7")]
+position = Vector2(21, 52)

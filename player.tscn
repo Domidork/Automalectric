@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://708xaeoinydn"]
+
+[ext_resource type="Texture2D" uid="uid://ds4ubqlrpuwws" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://duy1mm1014ghd" path="res://indicator.gd" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://cgl4cpe10desv" path="res://game_ui.tscn" id="4_hqtel"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(114.71431, 114.71426)
+
+[node name="player" type="CharacterBody2D" unique_id=2032357916]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000509492]
+position = Vector2(-4.7683716e-07, -4.7683716e-07)
+scale = Vector2(0.109375, 0.109375)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1780365096]
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1635917462]
+zoom = Vector2(8, 8)
+position_smoothing_speed = 20.0
+
+[node name="Indicator" type="Sprite2D" parent="." unique_id=1386831208 groups=["player"]]
+modulate = Color(1, 1, 1, 0.5294118)
+position = Vector2(-3.8146973e-06, -22.999992)
+scale = Vector2(0.109375, 0.109375)
+texture = ExtResource("1_4flbx")
+script = ExtResource("3_i3pqv")
+
+[node name="Area2D" type="Area2D" parent="Indicator" unique_id=39032344]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Indicator/Area2D" unique_id=1089565212]
+position = Vector2(3.528595e-05, -7.6293945e-05)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="game_ui" parent="." unique_id=257107818 instance=ExtResource("4_hqtel")]
+offset_left = -70.0
+offset_top = 29.0
+offset_right = -70.0
+offset_bottom = 29.0
+scale = Vector2(0.19999939, 0.19999939)
