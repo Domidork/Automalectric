@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://cgl4cpe10desv"]
 
+[ext_resource type="Script" uid="uid://cx6vnlooatloh" path="res://gen_button.gd" id="1_oaw30"]
+[ext_resource type="Script" uid="uid://cod34bdeo6u8q" path="res://zap_button.gd" id="2_mj8uy"]
+[ext_resource type="Script" uid="uid://0j4rd27b076s" path="res://mode_label.gd" id="3_mj8uy"]
+
 [node name="game_ui" type="Control" unique_id=257107818]
 layout_mode = 3
 anchors_preset = 15
@@ -15,14 +19,17 @@ offset_left = 55.0
 offset_top = 61.0
 offset_right = 158.0
 offset_bottom = 101.0
+focus_behavior_recursive = 1
 
 [node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1047851633]
 layout_mode = 2
 text = "GENERATOR"
+script = ExtResource("1_oaw30")
 
 [node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1694773637]
 layout_mode = 2
 text = "ZAPPER"
+script = ExtResource("2_mj8uy")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1698663572]
 offset_left = 10.0
@@ -32,3 +39,19 @@ offset_bottom = 58.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 36
 text = "INVENTORY"
+
+[node name="mode_label" type="Label" parent="CanvasLayer" unique_id=1479922327]
+offset_left = 36.0
+offset_top = 573.0
+offset_right = 248.0
+offset_bottom = 618.0
+theme_override_font_sizes/font_size = 32
+text = "Normal Mode"
+script = ExtResource("3_mj8uy")
+
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button" to="CanvasLayer/VBoxContainer/Button" method="_on_button_up"]
+[connection signal="mouse_entered" from="CanvasLayer/VBoxContainer/Button" to="CanvasLayer/VBoxContainer/Button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/VBoxContainer/Button" to="CanvasLayer/VBoxContainer/Button" method="_on_mouse_exited"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button2" to="CanvasLayer/VBoxContainer/Button2" method="_on_button_up"]
+[connection signal="mouse_entered" from="CanvasLayer/VBoxContainer/Button2" to="CanvasLayer/VBoxContainer/Button2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/VBoxContainer/Button2" to="CanvasLayer/VBoxContainer/Button2" method="_on_mouse_exited"]

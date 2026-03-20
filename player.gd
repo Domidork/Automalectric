@@ -2,11 +2,13 @@ extends CharacterBody2D
 
 
 const SPEED = 80.0
+signal mode_toggled
 
 
 func _ready() -> void:
 	pass
 
+@warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
@@ -24,10 +26,12 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("ui_accept"):
 		Globals.placing = !Globals.placing
+		mode_toggled.emit()
 		
 	if Globals.placing == true and Input.is_action_just_pressed("click") and not Globals.place_overlapping:
 		place_object()
@@ -36,7 +40,7 @@ func _process(delta: float) -> void:
 		show_indicator()
 	else:
 		hide_indicator()
-	
+
 func show_indicator():
 	$Indicator.visible = true
 	var texture = Globals.build_sprites[Globals.selected_build][0]

@@ -10,6 +10,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Globals.placing == true:
 		self.global_position = get_global_mouse_position()
+		self.global_position += Vector2(0, -7)
 		var laps = check_overlaps()
 		if laps == true:
 			self.modulate = '#f0002186'
