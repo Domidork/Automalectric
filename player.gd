@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 const SPEED = 80.0
 signal mode_toggled
+@onready var fsm = get_node('fsm')
+@onready var tool = $held_thing
 
 
 func _ready() -> void:
@@ -30,16 +32,29 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("ui_accept"):
+		if fsm.current_state == fsm.states['normal']:
+			fsm.change_state(fsm.current_state, 'placing')
+		elif fsm.current_state == fsm.states['placing']:
+			fsm.change_state(fsm.current_state, 'normal')
+		#if fsm.current_state == get_node('fsm').states['normal']:
+			#fsm.change_state(get_node("fsm/normal"), 'placing')
+		#elif fsm.current_state == get_node('fsm').states['placing']:
+			#fsm.change_state(get_node("fsm/placing"), 'normal')
 		Globals.placing = !Globals.placing
 		mode_toggled.emit()
+		
+	tool.position = to_local(get_global_mouse_position()).normalized() * 15
+	tool.look_at(get_global_mouse_position())
+	tool.rotation += 35
 		
 	if Globals.placing == true and Input.is_action_just_pressed("click") and not Globals.place_overlapping:
 		place_object()
 	
-	if Globals.placing == true:
-		show_indicator()
-	else:
-		hide_indicator()
+	#if Globals.placing == true:
+		#fsm.change_state(get_node("fsm/normal"), 'placing')
+		##show_indicator()
+	#else:
+		#hide_indicator()
 
 func show_indicator():
 	$Indicator.visible = true

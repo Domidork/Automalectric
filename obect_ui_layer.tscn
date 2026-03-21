@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://du2o3nxq0q5tn"]
+
+[ext_resource type="Script" uid="uid://c4e8sse27wyco" path="res://obj_interface.gd" id="1_feis0"]
+[ext_resource type="Texture2D" uid="uid://d3kc03mwlhpp" path="res://Sprites/ui_rect.png" id="2_rj7jc"]
+[ext_resource type="Texture2D" uid="uid://ds4ubqlrpuwws" path="res://icon.svg" id="3_vin1a"]
+
+[node name="object_ui_layer" type="CanvasLayer" unique_id=100028798]
+visible = false
+
+[node name="obj_interface" type="Control" parent="." unique_id=39499252]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 775.0
+offset_top = 37.0
+offset_right = 1093.0
+offset_bottom = 594.0
+script = ExtResource("1_feis0")
+
+[node name="Sprite2D" type="Sprite2D" parent="obj_interface" unique_id=1414810966]
+position = Vector2(156.00003, 247.00002)
+scale = Vector2(0.66736835, 0.66736823)
+texture = ExtResource("2_rj7jc")
+
+[node name="Label" type="Label" parent="obj_interface" unique_id=1809011742]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 15.0
+offset_right = 230.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 36
+text = "ZAPPER"
+horizontal_alignment = 1
+
+[node name="close_button" type="TextureButton" parent="obj_interface" unique_id=1089699161]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 20.0
+offset_right = 372.0
+offset_bottom = 148.0
+scale = Vector2(0.35976505, 0.35976505)
+texture_normal = ExtResource("3_vin1a")
+
+[node name="Button" type="Button" parent="obj_interface" unique_id=1051539167]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 68.0
+offset_right = 131.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 26
+text = "Connect"
+
+[connection signal="focus_exited" from="obj_interface" to="obj_interface" method="_on_focus_exited"]
+[connection signal="mouse_entered" from="obj_interface" to="obj_interface" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="obj_interface" to="obj_interface" method="_on_mouse_exited"]
+[connection signal="button_up" from="obj_interface/close_button" to="obj_interface" method="_on_close_button_button_up"]
+[connection signal="button_up" from="obj_interface/Button" to="obj_interface" method="_on_button_button_up"]

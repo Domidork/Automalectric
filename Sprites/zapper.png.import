@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3kc03mwlhpp"
-path="res://.godot/imported/ui_rect.png-2c10e9b915fb28542c388d643393dd64.ctex"
+uid="uid://cskskpbn0igt5"
+path="res://.godot/imported/zapper.png-d55ccc0a70cc117920f9a835a83fde11.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui_rect.png"
-dest_files=["res://.godot/imported/ui_rect.png-2c10e9b915fb28542c388d643393dd64.ctex"]
+source_file="res://Sprites/zapper.png"
+dest_files=["res://.godot/imported/zapper.png-d55ccc0a70cc117920f9a835a83fde11.ctex"]
 
 [params]
 

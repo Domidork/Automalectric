@@ -21,12 +21,12 @@ offset_right = 158.0
 offset_bottom = 101.0
 focus_behavior_recursive = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1047851633]
+[node name="generator_button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1047851633]
 layout_mode = 2
 text = "GENERATOR"
 script = ExtResource("1_oaw30")
 
-[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1694773637]
+[node name="zapper_button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1694773637]
 layout_mode = 2
 text = "ZAPPER"
 script = ExtResource("2_mj8uy")
@@ -49,9 +49,9 @@ theme_override_font_sizes/font_size = 32
 text = "Normal Mode"
 script = ExtResource("3_mj8uy")
 
-[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button" to="CanvasLayer/VBoxContainer/Button" method="_on_button_up"]
-[connection signal="mouse_entered" from="CanvasLayer/VBoxContainer/Button" to="CanvasLayer/VBoxContainer/Button" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/VBoxContainer/Button" to="CanvasLayer/VBoxContainer/Button" method="_on_mouse_exited"]
-[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button2" to="CanvasLayer/VBoxContainer/Button2" method="_on_button_up"]
-[connection signal="mouse_entered" from="CanvasLayer/VBoxContainer/Button2" to="CanvasLayer/VBoxContainer/Button2" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/VBoxContainer/Button2" to="CanvasLayer/VBoxContainer/Button2" method="_on_mouse_exited"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/generator_button" to="CanvasLayer/VBoxContainer/generator_button" method="_on_button_up"]
+[connection signal="mouse_entered" from="CanvasLayer/VBoxContainer/generator_button" to="CanvasLayer/VBoxContainer/generator_button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/VBoxContainer/generator_button" to="CanvasLayer/VBoxContainer/generator_button" method="_on_mouse_exited"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/zapper_button" to="CanvasLayer/VBoxContainer/zapper_button" method="_on_button_up"]
+[connection signal="mouse_entered" from="CanvasLayer/VBoxContainer/zapper_button" to="CanvasLayer/VBoxContainer/zapper_button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/VBoxContainer/zapper_button" to="CanvasLayer/VBoxContainer/zapper_button" method="_on_mouse_exited"]

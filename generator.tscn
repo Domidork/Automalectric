@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://6uorw8mm7vci"]
 
-[ext_resource type="Texture2D" uid="uid://p0w3yq6rph7c" path="res://generator.png" id="1_yybav"]
+[ext_resource type="Texture2D" uid="uid://cpjrwctuiiap" path="res://Sprites/generator.png" id="1_k6sox"]
+[ext_resource type="PackedScene" uid="uid://du2o3nxq0q5tn" path="res://obect_ui_layer.tscn" id="2_r36sx"]
+[ext_resource type="Script" uid="uid://e60kyg70vrxh" path="res://click_area.gd" id="3_k6sox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r36sx"]
 size = Vector2(229.99998, 39.999996)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l0m0h"]
+size = Vector2(23, 15)
 
 [node name="generator" type="StaticBody2D" unique_id=337144217 groups=["objects"]]
 z_index = 1
@@ -12,9 +17,26 @@ position = Vector2(0, -7)
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=15893013]
 position = Vector2(-3.5527137e-15, -3.5527137e-15)
 scale = Vector2(0.08, 0.08)
-texture = ExtResource("1_yybav")
+texture = ExtResource("1_k6sox")
+
+[node name="object_ui_layer" parent="." unique_id=100028798 groups=["object_ui"] instance=ExtResource("2_r36sx")]
+
+[node name="Label" parent="object_ui_layer/obj_interface" parent_id_path=PackedInt32Array(100028798, 39499252) index="1" unique_id=1809011742]
+text = "GENERATOR"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1686240493]
 position = Vector2(-0.4999997, 6)
 scale = Vector2(0.1, 0.1)
 shape = SubResource("RectangleShape2D_r36sx")
+
+[node name="click_area" type="Area2D" parent="." unique_id=204130847]
+script = ExtResource("3_k6sox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="click_area" unique_id=612476167]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_l0m0h")
+
+[connection signal="mouse_entered" from="click_area" to="click_area" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="click_area" to="click_area" method="_on_mouse_exited"]
+
+[editable path="object_ui_layer"]

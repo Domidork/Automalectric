@@ -2,8 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://ds4ubqlrpuwws" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://si05405osq5q" path="res://player.gd" id="1_hqtel"]
+[ext_resource type="Texture2D" uid="uid://buo3rphaiv4a6" path="res://Sprites/player_sprite.png" id="2_b26j0"]
 [ext_resource type="Script" uid="uid://duy1mm1014ghd" path="res://indicator.gd" id="3_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://cgl4cpe10desv" path="res://game_ui.tscn" id="4_hqtel"]
+[ext_resource type="Script" uid="uid://dsng25fsmgs1v" path="res://state_machine.gd" id="5_1jxqw"]
+[ext_resource type="Script" uid="uid://bkwuinn7gf23x" path="res://game_ui.gd" id="5_dw050"]
+[ext_resource type="Script" uid="uid://byg4pivkeckie" path="res://normal.gd" id="6_dw050"]
+[ext_resource type="Script" uid="uid://c8ug7bkldisvh" path="res://placing.gd" id="7_b26j0"]
+[ext_resource type="Texture2D" uid="uid://ddmcwi4uwvphb" path="res://Sprites/axe_sprite.png" id="10_n7ghd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 7.0
@@ -11,14 +17,17 @@ radius = 7.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
 size = Vector2(112.21431, 48.214195)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nvl01"]
+radius = 14.0
+
 [node name="player" type="CharacterBody2D" unique_id=2032357916]
 z_index = 1
 script = ExtResource("1_hqtel")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000509492]
 position = Vector2(-4.7683716e-07, -4.7683716e-07)
-scale = Vector2(0.109375, 0.109375)
-texture = ExtResource("1_4flbx")
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_b26j0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1780365096]
 shape = SubResource("CircleShape2D_onrkg")
@@ -52,7 +61,39 @@ offset_top = 29.0
 offset_right = -70.0
 offset_bottom = 29.0
 scale = Vector2(0.19999939, 0.19999939)
+script = ExtResource("5_dw050")
+
+[node name="generator_button" parent="game_ui/CanvasLayer/VBoxContainer" parent_id_path=PackedInt32Array(257107818, 272465614) index="0" unique_id=1047851633]
+script = null
+
+[node name="zapper_button" parent="game_ui/CanvasLayer/VBoxContainer" parent_id_path=PackedInt32Array(257107818, 272465614) index="1" unique_id=1694773637]
+script = null
+
+[node name="fsm" type="Node" parent="." unique_id=2029551560]
+script = ExtResource("5_1jxqw")
+
+[node name="normal" type="Node" parent="fsm" unique_id=779212368]
+script = ExtResource("6_dw050")
+
+[node name="placing" type="Node" parent="fsm" unique_id=653686324]
+script = ExtResource("7_b26j0")
+
+[node name="held_thing" type="Sprite2D" parent="." unique_id=1556853540]
+position = Vector2(-14.000001, 2.4233807e-27)
+scale = Vector2(0.10674157, 0.106741585)
+texture = ExtResource("10_n7ghd")
+
+[node name="tool_area" type="Area2D" parent="." unique_id=336153568]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="tool_area" unique_id=1791959302]
+shape = SubResource("CircleShape2D_nvl01")
 
 [connection signal="mode_toggled" from="." to="game_ui/CanvasLayer/mode_label" method="_on_player_mode_toggled"]
+[connection signal="button_up" from="game_ui/CanvasLayer/VBoxContainer/generator_button" to="game_ui" method="_on_button_button_up"]
+[connection signal="mouse_entered" from="game_ui/CanvasLayer/VBoxContainer/generator_button" to="game_ui" method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="game_ui/CanvasLayer/VBoxContainer/generator_button" to="game_ui" method="_on_button_mouse_exited"]
+[connection signal="button_up" from="game_ui/CanvasLayer/VBoxContainer/zapper_button" to="game_ui" method="_on_button_2_button_up"]
+[connection signal="mouse_entered" from="game_ui/CanvasLayer/VBoxContainer/zapper_button" to="game_ui" method="_on_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="game_ui/CanvasLayer/VBoxContainer/zapper_button" to="game_ui" method="_on_button_2_mouse_exited"]
 
 [editable path="game_ui"]

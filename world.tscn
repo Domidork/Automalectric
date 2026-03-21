@@ -2,7 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://708xaeoinydn" path="res://player.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://bg2ovauumpti1" path="res://world.gd" id="1_tlwt5"]
-[ext_resource type="Texture2D" uid="uid://xyvoktwu7gif" path="res://map1.png" id="2_tlwt5"]
+[ext_resource type="Texture2D" uid="uid://xyvoktwu7gif" path="res://Sprites/map1.png" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://bdlq73xie6vg7" path="res://enemy1.tscn" id="4_aqk2v"]
+
+[sub_resource type="Curve2D" id="Curve2D_aqk2v"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -117, -67, 0, 0, 0, 0, -115, -11, 0, 0, 0, 0, -103, 5, 0, 0, 0, 0, -87, 10, 0, 0, 0, 0, -66, 7, 0, 0, 0, 0, -34, -9, 0, 0, 0, 0, -16, -8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 10, 24, 0, 0, 0, 0, 20, 37, 0, 0, 0, 0, 35, 41, 0, 0, 0, 0, 47, 36, 0, 0, 0, 0, 66, 12, 0, 0, 0, 0, 83, 0, 0, 0, 0, 0, 97, -2, 0, 0, 0, 0, 112, 11, 0, 0, 0, 0, 122, 26, 0, 0, 0, 0, 128, 49, 0, 0, 0, 0, 131, 78)
+}
+point_count = 19
 
 [node name="world" type="Node2D" unique_id=882492651]
 y_sort_enabled = true
@@ -33,3 +40,10 @@ polygon = PackedVector2Array(2, 3, 10, 6, 48, -17, 48, -31, 27, -40, -3, -44, -8
 [node name="rock_collider" type="CollisionPolygon2D" parent="map_border" unique_id=1637204130]
 position = Vector2(87, 40)
 polygon = PackedVector2Array(-2, 1, -8, 0, -17, 5, -27, 19, -17, 29, 3, 29, 22, 20, 21, 11, 15, 2)
+
+[node name="enemy_path" type="Path2D" parent="." unique_id=395973246]
+curve = SubResource("Curve2D_aqk2v")
+
+[node name="enemy1" parent="enemy_path" unique_id=879825769 instance=ExtResource("4_aqk2v")]
+position = Vector2(-117, -67)
+rotation = 1.5350972

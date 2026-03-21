@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cskskpbn0igt5"
-path="res://.godot/imported/zapper.png-67e193b972c38c76c053d2c1ee916616.ctex"
+uid="uid://dr2eljf1owff7"
+path="res://.godot/imported/blueprint_sprite.png-8e174cb173d63c3f6c4fc45aff98e414.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://zapper.png"
-dest_files=["res://.godot/imported/zapper.png-67e193b972c38c76c053d2c1ee916616.ctex"]
+source_file="res://Sprites/blueprint_sprite.png"
+dest_files=["res://.godot/imported/blueprint_sprite.png-8e174cb173d63c3f6c4fc45aff98e414.ctex"]
 
 [params]
 

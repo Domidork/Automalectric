@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bdlq73xie6vg7"]
+
+[ext_resource type="Texture2D" uid="uid://dnu4ikksi51vg" path="res://Sprites/purple_blob_enemy.png" id="1_45pq5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_45pq5"]
+radius = 10.000001
+
+[node name="enemy1" type="PathFollow2D" unique_id=879825769]
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1039154488]
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("1_45pq5")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1616903421]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1541067494]
+shape = SubResource("CircleShape2D_45pq5")

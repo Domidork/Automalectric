@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cy7pmqy6jhwae"]
 
-[ext_resource type="Texture2D" uid="uid://cskskpbn0igt5" path="res://zapper.png" id="1_3najk"]
-[ext_resource type="Script" uid="uid://c4e8sse27wyco" path="res://obj_interface.gd" id="2_bto2a"]
-[ext_resource type="Texture2D" uid="uid://ds4ubqlrpuwws" path="res://icon.svg" id="2_k1bnj"]
-[ext_resource type="Texture2D" uid="uid://d3kc03mwlhpp" path="res://ui_rect.png" id="3_f3xyh"]
+[ext_resource type="Texture2D" uid="uid://cskskpbn0igt5" path="res://Sprites/zapper.png" id="1_3najk"]
+[ext_resource type="Script" uid="uid://cem74r8sbb6t3" path="res://zapper.gd" id="1_uaers"]
+[ext_resource type="PackedScene" uid="uid://du2o3nxq0q5tn" path="res://obect_ui_layer.tscn" id="2_bto2a"]
 [ext_resource type="Script" uid="uid://e60kyg70vrxh" path="res://click_area.gd" id="4_uaers"]
+[ext_resource type="Script" uid="uid://drv1a1afpu6ye" path="res://wire.gd" id="5_f3xyh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k1bnj"]
 size = Vector2(6, 5)
@@ -12,9 +12,10 @@ size = Vector2(6, 5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f3xyh"]
 size = Vector2(6, 16)
 
-[node name="zapper" type="StaticBody2D" unique_id=2104722370]
+[node name="zapper" type="StaticBody2D" unique_id=2104722370 groups=["objects"]]
 z_index = 1
 position = Vector2(0, -7)
+script = ExtResource("1_uaers")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=262545244]
 position = Vector2(2.9802322e-08, 2.9802322e-08)
@@ -25,50 +26,7 @@ texture = ExtResource("1_3najk")
 position = Vector2(0, 6.5)
 shape = SubResource("RectangleShape2D_k1bnj")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1019335379]
-visible = false
-
-[node name="obj_interface" type="Control" parent="CanvasLayer" unique_id=1579866130]
-custom_minimum_size = Vector2(10, 10)
-layout_mode = 3
-anchors_preset = 0
-offset_left = 775.0
-offset_top = 37.0
-offset_right = 1093.0
-offset_bottom = 594.0
-script = ExtResource("2_bto2a")
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/obj_interface" unique_id=1303469016]
-position = Vector2(156.00003, 247.00002)
-scale = Vector2(0.66736835, 0.66736823)
-texture = ExtResource("3_f3xyh")
-
-[node name="Label" type="Label" parent="CanvasLayer/obj_interface" unique_id=608533964]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 15.0
-offset_right = 230.0
-offset_bottom = 65.0
-theme_override_font_sizes/font_size = 36
-text = "GENERATOR"
-
-[node name="close_button" type="TextureButton" parent="CanvasLayer/obj_interface" unique_id=1378352549]
-layout_mode = 0
-offset_left = 244.0
-offset_top = 20.0
-offset_right = 372.0
-offset_bottom = 148.0
-scale = Vector2(0.35976505, 0.35976505)
-texture_normal = ExtResource("2_k1bnj")
-
-[node name="Button" type="Button" parent="CanvasLayer/obj_interface" unique_id=790034395]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 68.0
-offset_right = 131.0
-offset_bottom = 112.0
-theme_override_font_sizes/font_size = 26
-text = "Connect"
+[node name="object_ui_layer" parent="." unique_id=100028798 groups=["object_ui"] instance=ExtResource("2_bto2a")]
 
 [node name="click_area" type="Area2D" parent="." unique_id=516670427]
 script = ExtResource("4_uaers")
@@ -77,8 +35,19 @@ script = ExtResource("4_uaers")
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_f3xyh")
 
-[connection signal="mouse_entered" from="CanvasLayer/obj_interface" to="CanvasLayer/obj_interface" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/obj_interface" to="CanvasLayer/obj_interface" method="_on_mouse_exited"]
-[connection signal="button_up" from="CanvasLayer/obj_interface/close_button" to="CanvasLayer/obj_interface" method="_on_close_button_button_up"]
+[node name="wire" type="Node2D" parent="." unique_id=612189314]
+script = ExtResource("5_f3xyh")
+
+[node name="spawner" type="Node2D" parent="." unique_id=1015716322]
+position = Vector2(0, -5)
+
+[node name="shot_cooldown" type="Timer" parent="." unique_id=2123483485]
+wait_time = 0.5
+autostart = true
+
+[connection signal="button_up" from="object_ui_layer/obj_interface/Button" to="click_area" method="_on_button_button_up"]
 [connection signal="mouse_entered" from="click_area" to="click_area" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="click_area" to="click_area" method="_on_mouse_exited"]
+[connection signal="timeout" from="shot_cooldown" to="." method="_on_shot_cooldown_timeout"]
+
+[editable path="object_ui_layer"]

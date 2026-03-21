@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d1feex3eu1d8k"]
+
+[ext_resource type="Script" uid="uid://6k17wksivbdd" path="res://energy_proj.gd" id="1_emgei"]
+[ext_resource type="Texture2D" uid="uid://cdnjuixntsby5" path="res://Sprites/energy_ball.png" id="2_emgei"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aads7"]
+size = Vector2(10.5, 11.5)
+
+[node name="energy_ball" type="CharacterBody2D" unique_id=521823075]
+z_index = 2
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_emgei")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431154078]
+shape = SubResource("RectangleShape2D_aads7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1371752012]
+position = Vector2(1, -1)
+scale = Vector2(0.13157895, 0.13157897)
+texture = ExtResource("2_emgei")
