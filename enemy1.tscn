@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://bdlq73xie6vg7"]
 
 [ext_resource type="Texture2D" uid="uid://dnu4ikksi51vg" path="res://Sprites/purple_blob_enemy.png" id="1_45pq5"]
+[ext_resource type="Script" uid="uid://c7lnuoda6a40w" path="res://enemy_1.gd" id="1_g51g3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_45pq5"]
 radius = 10.000001
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g51g3"]
+radius = 12.499999
+
 [node name="enemy1" type="PathFollow2D" unique_id=879825769]
 scale = Vector2(0.8, 0.8)
+script = ExtResource("1_g51g3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1039154488]
 scale = Vector2(0.13, 0.13)
@@ -17,3 +22,12 @@ scale = Vector2(0.99999994, 0.99999994)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1541067494]
 shape = SubResource("CircleShape2D_45pq5")
+
+[node name="shot_detector" type="Area2D" parent="." unique_id=1300767853]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shot_detector" unique_id=1406166968]
+shape = SubResource("CircleShape2D_g51g3")
+
+[connection signal="body_entered" from="shot_detector" to="." method="_on_shot_detector_body_entered"]

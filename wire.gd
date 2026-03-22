@@ -17,8 +17,6 @@ func _draw():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#if Globals.connecting == true and Globals.connecting_from == get_parent():
-	print("connecting_from:", Globals.connecting_from)
-	print("index:", index)
 
 	if Globals.connecting == true and Globals.connecting_from == index:	
 		queue_redraw()

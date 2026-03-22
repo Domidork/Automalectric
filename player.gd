@@ -36,10 +36,6 @@ func _process(delta: float) -> void:
 			fsm.change_state(fsm.current_state, 'placing')
 		elif fsm.current_state == fsm.states['placing']:
 			fsm.change_state(fsm.current_state, 'normal')
-		#if fsm.current_state == get_node('fsm').states['normal']:
-			#fsm.change_state(get_node("fsm/normal"), 'placing')
-		#elif fsm.current_state == get_node('fsm').states['placing']:
-			#fsm.change_state(get_node("fsm/placing"), 'normal')
 		Globals.placing = !Globals.placing
 		mode_toggled.emit()
 		

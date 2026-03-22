@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aads7"]
 size = Vector2(10.5, 11.5)
 
-[node name="energy_ball" type="CharacterBody2D" unique_id=521823075]
+[node name="energy_ball" type="CharacterBody2D" unique_id=521823075 groups=["projectiles"]]
 z_index = 2
 scale = Vector2(0.5, 0.5)
 collision_layer = 2
