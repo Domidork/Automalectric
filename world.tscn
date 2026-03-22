@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bg2ovauumpti1" path="res://world.gd" id="1_tlwt5"]
 [ext_resource type="Texture2D" uid="uid://xyvoktwu7gif" path="res://Sprites/map1.png" id="2_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://bdlq73xie6vg7" path="res://enemy1.tscn" id="4_aqk2v"]
+[ext_resource type="Script" uid="uid://dbj3lmtrxoje6" path="res://wave_controller.gd" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://bvua8wb1m2lbr" path="res://energy_particle.tscn" id="6_dwbse"]
 
 [sub_resource type="Curve2D" id="Curve2D_aqk2v"]
 _data = {
@@ -47,3 +49,15 @@ curve = SubResource("Curve2D_aqk2v")
 [node name="enemy1" parent="enemy_path" unique_id=879825769 instance=ExtResource("4_aqk2v")]
 position = Vector2(-117, -67)
 rotation = 1.5350972
+
+[node name="wave_controller" type="Node2D" parent="enemy_path" unique_id=925508429]
+script = ExtResource("5_036b0")
+
+[node name="enemy_cooldown" type="Timer" parent="enemy_path/wave_controller" unique_id=368204219]
+one_shot = true
+
+[node name="energy_particle" parent="." unique_id=311169289 instance=ExtResource("6_dwbse")]
+position = Vector2(-56, 2)
+
+[node name="energy_particle2" parent="." unique_id=101518348 instance=ExtResource("6_dwbse")]
+position = Vector2(-26, -8)

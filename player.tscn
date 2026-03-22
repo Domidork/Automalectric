@@ -20,7 +20,7 @@ size = Vector2(112.21431, 48.214195)
 [sub_resource type="CircleShape2D" id="CircleShape2D_nvl01"]
 radius = 14.0
 
-[node name="player" type="CharacterBody2D" unique_id=2032357916]
+[node name="player" type="CharacterBody2D" unique_id=2032357916 groups=["player"]]
 z_index = 1
 script = ExtResource("1_hqtel")
 

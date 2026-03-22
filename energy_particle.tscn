@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bvua8wb1m2lbr"]
+
+[ext_resource type="Script" uid="uid://b8x8xvsa7pn2p" path="res://energy_particle.gd" id="1_igiip"]
+[ext_resource type="Texture2D" uid="uid://s5gt0gmk0tqs" path="res://Sprites/energy_particle.png" id="2_rj3hu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vawbx"]
+
+[node name="energy_particle" type="Node2D" unique_id=311169289]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_igiip")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1619058828]
+scale = Vector2(0.0882353, 0.088235304)
+texture = ExtResource("2_rj3hu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2088451614]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1899699643]
+shape = SubResource("CircleShape2D_vawbx")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
